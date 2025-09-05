@@ -125,20 +125,24 @@ curl -X POST http://localhost:3000/api/v1/logs   -H "Content-Type: application/j
 
 ```mermaid
 flowchart LR
-    subgraph API_Producer["API Productora"]
-        A[Request HTTP]
-        B[Logger Client]
-    end
+  subgraph API_Producer["API Productora"]
+    A[Request HTTP]
+    B[Logger Client]
+  end
 
-    subgraph LoggerHub["Logger Hub (NestJS)"]
-        C[Controller / Service]
-        D[Redis Queue (Bull)]
-        E[Processor]
-    end
+  subgraph LoggerHub["Logger Hub (NestJS)"]
+    C[Controller / Service]
+    D[Redis Queue (Bull)]
+    E[Processor]
+  end
 
-    subgraph DB["Postgres"]
-        F[Tabla LogEntry]
-    end
+  subgraph DB["Postgres"]
+    F[Tabla LogEntry]
+  end
 
-    A --> B --> C --> D --> E --> F
+  A --> B
+  B --> C
+  C --> D
+  D --> E
+  E --> F
 ```
